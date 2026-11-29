@@ -1,25 +1,14 @@
-# Team Berserker | Luta Livre / MMA – Peñaflor
+# Team Berserker V5.0
 
-Sitio web estático. El index.html contiene las imágenes, estilos y scripts incorporados.
+## Publicación
+Antes de publicar, confirma que dispones de autorización para alojar y reproducir públicamente la grabación musical. El MP3 aportado por el usuario no acredita esa autorización.
 
-## GitHub
 1. Descomprime el ZIP.
-2. Crea un repositorio (por ejemplo, team-berserker-web).
-3. Sube index.html y README.md directamente a la raíz del repositorio.
-4. Guarda con Commit changes.
+2. Carga index.html y berserker.mp3 en la raíz del repositorio existente (rama main). Puedes cargar también este README.
+3. Confirma con Commit changes.
+4. Render publicará la actualización si Auto-Deploy está habilitado. No cambies la configuración del sitio estático.
+5. Abre la web, despliega BERSERKER SOUNDTRACK y pulsa Reproducir. Comprueba pausa, silencio y volumen.
 
-## Render
-1. Crea un Static Site y conecta el repositorio de GitHub.
-2. Branch: main (o la rama que uses).
-3. Root Directory: vacío.
-4. Build Command: echo "Sitio estatico"
-5. Publish Directory: .
-6. Pulsa Deploy Static Site.
+El volumen inicial solicitado es 25%, sujeto a las restricciones del navegador/dispositivo. El audio se reproduce en bucle después de una acción explícita del visitante.
 
-## Contacto
-Instagram: https://www.instagram.com/lutalivre_berserker/
-WhatsApp: https://wa.me/56976986580
-Los formularios abren WhatsApp con el mensaje preparado; el visitante confirma el envío.
-
-## Comprobación
-Abre index.html en el navegador para revisar el sitio. Tras publicar, prueba los enlaces y ambos formularios desde un teléfono. Los servicios externos requieren conexión a Internet.
+El HTML V5 entregado anteriormente y el audio aportado se incluyen sin cambios en sus bytes. No se ha desplegado ni probado la reproducción en la web publicada.

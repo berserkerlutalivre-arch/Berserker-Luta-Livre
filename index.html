@@ -44,4 +44,31 @@ document.querySelectorAll('form[data-kind]').forEach(form=>{
 });
 const dialog=document.getElementById('lightbox');document.querySelectorAll('[data-img]').forEach(b=>b.addEventListener('click',()=>{const original=b.querySelector('img'),img=dialog.querySelector('img');img.src=original.src;img.alt=original.alt;dialog.querySelector('p').textContent=original.alt;dialog.showModal();}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 function addPosts(posts,target){for(const post of posts){try{const u=new URL(post.url);if(u.protocol!=='https:'||!['instagram.com','www.instagram.com'].includes(u.hostname)||!/^\/(p|reel|tv)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))continue;const link=u.origin+u.pathname;const b=document.createElement('blockquote');b.className='instagram-media';b.dataset.instgrmPermalink=link;b.dataset.instgrmVersion='14';b.style.margin='0';b.style.minWidth='0';const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener noreferrer';a.textContent=post.titulo||'Ver publicación en Instagram';b.append(a);target.append(b);}catch{}}}addPosts(PUBLICACIONES,document.getElementById('ig-embeds'));addPosts(REELS,document.getElementById('videos-embed'));if(document.querySelector('.instagram-media')){const script=document.createElement('script');script.async=true;script.src='https://www.instagram.com/embed.js';document.body.append(script);}
-</script></body></html>
+</script><!-- BERSERKER V5: reproductor de audio local. Agregar berserker.mp3 autorizado junto al index.html. -->
+<style>
+#berserker-sound{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));z-index:24;width:min(310px,calc(100vw - 86px));background:#101010f5;color:#fff;border:1px solid #a71920;border-radius:10px;box-shadow:0 4px 20px #0009;font:13px/1.4 Arial,sans-serif;overflow:hidden}
+#berserker-sound summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:10px 12px;font-weight:800;letter-spacing:.07em;color:#f4c54e;font-size:11px}#berserker-sound summary::-webkit-details-marker{display:none}#berserker-sound summary::after{content:'+';margin-left:auto;color:#fff;font-size:18px;line-height:1}#berserker-sound[open] summary::after{content:'−'}#berserker-sound .sound-dot{color:#ed252c;font-size:17px}#berserker-sound .sound-content{padding:0 12px 12px}#berserker-sound .sound-title{font-size:14px;font-weight:700}#berserker-sound .sound-artist{color:#bbb;font-size:11px}#berserker-sound .sound-actions{display:flex;gap:6px;margin:10px 0;align-items:center}#berserker-sound button{font:700 12px Arial,sans-serif;color:#fff;background:#af1018;border:1px solid #e23a3e;border-radius:5px;padding:8px;cursor:pointer;white-space:nowrap}#berserker-sound #sound-mute{background:#242424;border-color:#555}#berserker-sound label{display:flex;gap:8px;align-items:center;color:#ddd;font-size:11px}#berserker-sound input[type=range]{flex:1;min-width:0;accent-color:#e32630;width:auto;padding:0}#berserker-sound #sound-status{font-size:11px;color:#ddd;margin:5px 0 0}#berserker-sound :focus-visible{outline:2px solid #f4c54e;outline-offset:2px}@media(max-width:760px){#berserker-sound{left:9px;bottom:max(12px,env(safe-area-inset-bottom))}#berserker-sound summary{padding:8px 10px}}@media(max-width:350px){#berserker-sound{width:calc(100vw - 70px)}#berserker-sound .sound-actions{flex-wrap:wrap}}
+</style>
+<details id="berserker-sound" aria-label="Reproductor de música Berserker">
+<summary><span class="sound-dot" aria-hidden="true">♫</span><span>BERSERKER SOUNDTRACK</span></summary>
+<div class="sound-content">
+<div class="sound-title">Symphony of Destruction</div><div class="sound-artist">Megadeth</div>
+<audio id="berserker-audio" src="./berserker.mp3" preload="none" loop></audio>
+<div class="sound-actions"><button type="button" id="sound-play">▶ Reproducir</button><button type="button" id="sound-mute" aria-pressed="false">Silenciar</button></div>
+<label for="sound-volume">Volumen <input id="sound-volume" type="range" min="0" max="100" value="25" step="1"><output id="sound-level" for="sound-volume">25%</output></label>
+<p id="sound-status" role="status">Activa la música cuando quieras.</p>
+</div></details>
+<script>
+(()=>{
+const audio=document.getElementById('berserker-audio'),play=document.getElementById('sound-play'),mute=document.getElementById('sound-mute'),volume=document.getElementById('sound-volume'),level=document.getElementById('sound-level'),status=document.getElementById('sound-status');
+audio.volume=.25;
+function update(){play.textContent=audio.paused?'▶ Reproducir':'⏸ Pausar';mute.textContent=audio.muted?'Activar sonido':'Silenciar';mute.setAttribute('aria-pressed',String(audio.muted));volume.value=Math.round(audio.volume*100);level.value=volume.value+'%';}
+const unavailable=()=>{status.textContent='Audio no disponible. Falta cargar berserker.mp3 o el archivo no es compatible.';update();};
+play.addEventListener('click',async()=>{if(!audio.paused){audio.pause();return;}try{if(audio.error)audio.load();await audio.play();}catch(e){if(e.name==='NotAllowedError')status.textContent='El navegador bloqueó la reproducción. Inténtalo nuevamente.';else if(e.name!=='AbortError')unavailable();}});
+mute.addEventListener('click',()=>{audio.muted=!audio.muted;update();});
+volume.addEventListener('input',()=>{audio.volume=Number(volume.value)/100;if(audio.volume>0)audio.muted=false;update();});
+audio.addEventListener('playing',()=>{status.textContent='Reproduciendo en bucle.';update();});audio.addEventListener('pause',()=>{if(!audio.error)status.textContent='Música en pausa.';update();});audio.addEventListener('error',unavailable);audio.addEventListener('volumechange',update);
+document.querySelectorAll('.video-preview,.video-caption').forEach(a=>a.addEventListener('click',()=>audio.pause()));document.addEventListener('play',e=>{if(e.target!==audio&&e.target instanceof HTMLMediaElement)audio.pause();},true);update();
+})();
+</script>
+</body></html>
