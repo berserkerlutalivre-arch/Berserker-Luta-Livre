@@ -1,0 +1,2 @@
+Team Berserker V6.2
+Descomprime este ZIP. Sube index.html y la carpeta media/ a la raiz del repositorio GitHub, rama main. Conserva berserker.mp3 si ya esta cargado y autorizado para uso web. No subas el ZIP sin descomprimir. Render: Manual Deploy > Deploy latest commit.
