@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://berserkerlutalivre.cl/sitemap.xml
